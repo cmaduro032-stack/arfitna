@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rutas Colombia | Blog informativo de destinos turísticos</title>
+  <meta name="description" content="Blog informativo sobre los destinos turísticos más famosos de Colombia: guías, recomendaciones de temporada, cultura, transporte y seguridad para planear mejor." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#f5b300" />
+
+  <style>
+    :root{
+      /* Palette (amarillo / rojo / negro) estilo e-commerce limpio */
+      --bg:#0a0a0a;
+      --surface:#121212;
+      --card:#171717;
+      --card2:#1b1b1b;
+      --text:#f6f6f6;
+      --muted:#cfcfcf;
+      --border:rgba(255,255,255,.12);
+
+      --yellow:#f5b300;
+      --yellow2:#ffd166;
+      --red:#d62828;
+      --red2:#ff3b30;
+
+      --shadow:0 14px 34px rgba(0,0,0,.55);
+      --radius:16px;
+      --max:1180px;
+      --focus:0 0 0 3px rgba(245,179,0,.35);
+      --ok:#2bd48a;
+      --warn:#ffd166;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      line-height:1.55;
+      background:
+        radial-gradient(1100px 700px at 15% 0%, rgba(245,179,0,.18), transparent 60%),
+        radial-gradient(900px 600px at 95% 10%, rgba(214,40,40,.12), transparent 55%),
+        linear-gradient(180deg, #070707 0%, #0a0a0a 60%, #050505 100%);
+    }
+
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .skip-link{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left:16px; top:16px; width:auto; height:auto;
+      padding:10px 12px;
+      background:rgba(23,23,23,.96);
+      border:1px solid var(--border);
+      border-radius:12px;
+      outline:none;
+      box-shadow:var(--focus);
+      z-index:9999;
+    }
+
+    /* Header (similar a marketplace: barra + búsqueda + accesos) */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(10,10,10,.86);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .topbar{
+      display:grid;
+      grid-template-columns: 240px 1fr 260px;
+      gap:12px;
+      align-items:center;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      min-width: 220px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius:12px;
+      background: linear-gradient(135deg, var(--yellow), var(--red));
+      box-shadow: 0 10px 20px rgba(245,179,0,.16);
+      position:relative;
+      flex:0 0 auto;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:10px 12px 12px 10px;
+      border:2px solid rgba(0,0,0,.35);
+      border-radius:10px;
+      transform: rotate(2deg);
+      background:rgba(255,255,255,.08);
+    }
+    .brand-title{display:flex; flex-direction:column; line-height:1.1}
+    .brand-title strong{font-weight:950; letter-spacing:.2px}
+    .brand-title span{font-size:.88rem; color:var(--muted)}
+
+    .searchbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      width:100%;
+    }
+    .select{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 10px;
+      border-radius:14px;
+      font-weight:900;
+      width: 170px;
+    }
+    .input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:850;
+    }
+    .input::placeholder{color:rgba(207,207,207,.72)}
+    .input:focus, .select:focus{outline:none; box-shadow:var(--focus)}
+
+    .btn{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:14px;
+      font-weight:950;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10)}
+    .btn:focus{outline:none; box-shadow:var(--focus)}
+    .btn-primary{
+      background: linear-gradient(135deg, var(--yellow), var(--yellow2));
+      border-color: rgba(0,0,0,.25);
+      color:#111;
+    }
+    .btn-primary:hover{background: linear-gradient(135deg, #e7a700, #ffd166)}
+    .btn-accent{
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .quick-actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      align-items:center;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--muted);
+      font-weight:900;
+    }
+    .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background:var(--ok);
+      box-shadow:0 0 0 4px rgba(43,212,138,.12);
+      flex:0 0 auto;
+    }
+
+    .navrow{
+      border-top:1px solid var(--border);
+      padding:10px 0 12px;
+    }
+    .navrow-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:950;
+      padding:10px 12px;
+      border-radius:14px;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    nav a:hover{background:rgba(255,255,255,.07); color:var(--text); transform: translateY(-1px)}
+    .menu-btn{display:none}
+
+    .mobile-menu{
+      display:none;
+      padding:10px 0 12px;
+      border-top:1px solid var(--border);
+    }
+    .mobile-menu a{
+      display:block;
+      padding:12px 12px;
+      border-radius:14px;
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:950;
+    }
+    .mobile-menu a:hover{background:rgba(255,255,255,.07); color:var(--text)}
+    .mobile-menu.show{display:block}
+
+    /* Hero */
+    .hero{padding:28px 0 18px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(23,23,23,.92), rgba(18,18,18,.88));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute;
+      width:520px; height:520px;
+      right:-280px; top:-280px;
+      background: radial-gradient(circle, rgba(245,179,0,.20), transparent 62%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .kicker{
+      margin:0 0 8px;
+      color:var(--muted);
+      font-weight:950;
+      letter-spacing:.35px;
+      text-transform:uppercase;
+      font-size:.82rem;
+      position:relative;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+      line-height:1.1;
+      letter-spacing:.2px;
+      position:relative;
+    }
+    .lead{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:1.03rem;
+      position:relative;
+      max-width: 75ch;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      position:relative;
+    }
+    .badges{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      position:relative;
+    }
+    .badge{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      padding:8px 10px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:.92rem;
+      color:var(--muted);
+      font-weight:900;
+    }
+    .badge i{
+      display:inline-block;
+      width:10px; height:10px;
+      border-radius:999px;
+      background:var(--yellow);
+      box-shadow:0 0 0 4px rgba(245,179,0,.12);
+    }
+
+    .aside{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      background: linear-gradient(180deg, rgba(18,18,18,.92), rgba(27,27,27,.88));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .mini{
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+    }
+    .mini strong{display:block; margin-bottom:4px; font-weight:950}
+    .mini span{color:var(--muted); font-size:.95rem; font-weight:800}
+
+    /* Sections */
+    section{padding:28px 0}
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+      letter-spacing:.2px;
+    }
+    .section-title p{margin:0; color:var(--muted); max-width:70ch; font-weight:800}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 4;
+      background: rgba(23,23,23,.82);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+      transition: transform .18s ease, background .18s ease;
+      min-height: 190px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .card:hover{transform: translateY(-2px); background: rgba(27,27,27,.88)}
+    .card h3{margin:0; font-size:1.08rem; letter-spacing:.15px}
+    .card p{margin:0; color:var(--muted); font-weight:800}
+    .tag{
+      margin-top:auto;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:950;
+      font-size:.82rem;
+      color:#111;
+      background: linear-gradient(135deg, rgba(245,179,0,.95), rgba(255,209,102,.95));
+      padding:7px 10px;
+      border-radius:999px;
+      width: fit-content;
+      border: 1px solid rgba(0,0,0,.25);
+    }
+    .tag:before{
+      content:"";
+      width:10px; height:10px;
+      border-radius:999px;
+      background: var(--red);
+      box-shadow: 0 0 0 4px rgba(214,40,40,.12);
+    }
+
+    /* Destinos (tarjetas con “imagen” simulada) */
+    .dest{
+      grid-column: span 3;
+      background: rgba(18,18,18,.88);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+      transition: transform .18s ease, background .18s ease;
+      display:flex;
+      flex-direction:column;
+      min-height: 260px;
+    }
+    .dest:hover{transform: translateY(-2px); background: rgba(23,23,23,.92)}
+    .thumb{
+      height:110px;
+      background:
+        radial-gradient(320px 160px at 20% 0%, rgba(245,179,0,.25), transparent 60%),
+        radial-gradient(280px 160px at 90% 40%, rgba(214,40,40,.14), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border-bottom:1px solid var(--border);
+    }
+    .dest-body{padding:14px; display:flex; flex-direction:column; gap:8px; height:100%;}
+    .dest-body h3{margin:0; font-size:1.05rem}
+    .dest-body p{margin:0; color:var(--muted); font-weight:800; font-size:.96rem}
+    .meta{
+      margin-top:auto;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:900;
+      border-top:1px solid var(--border);
+      padding-top:10px;
+    }
+    .chip{
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+    }
+
+    /* Itinerario */
+    .itinerary{
+      background: rgba(23,23,23,.62);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      font-weight:850;
+    }
+    .table th, .table td{
+      padding:12px 14px;
+      border-top:1px solid var(--border);
+      text-align:left;
+      vertical-align:top;
+    }
+    .table th{
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      letter-spacing:.2px;
+    }
+    .table tr:hover td{background: rgba(255,255,255,.03)}
+    .note{
+      margin-top:10px;
+      color:rgba(207,207,207,.9);
+      font-weight:800;
+      font-size:.95rem;
+    }
+
+    /* FAQ */
+    .faq{
+      background: rgba(23,23,23,.62);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    details{
+      padding:16px 18px;
+      border-top:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    details:first-child{border-top:none}
+    summary{
+      cursor:pointer;
+      font-weight:950;
+      letter-spacing:.2px;
+      outline:none;
+    }
+    details p{margin:10px 0 0; color:var(--muted); font-weight:850}
+    summary:focus{box-shadow:var(--focus); border-radius:12px; padding:6px 8px; margin:-6px -8px;}
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--border);
+      padding:22px 0 30px;
+      color:var(--muted);
+      background: rgba(0,0,0,.20);
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    .foot-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 14px;
+      justify-content:flex-end;
+    }
+    .foot-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:950;
+      padding:8px 10px;
+      border-radius:12px;
+    }
+    .foot-links a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    .legal{
+      margin-top:10px;
+      font-size:.95rem;
+      color:rgba(207,207,207,.92);
+      font-weight:800;
+    }
+
+    /* Cookie banner */
+    .cookie{
+      position:fixed;
+      left:18px; right:18px; bottom:18px;
+      max-width: var(--max);
+      margin:0 auto;
+      background: rgba(18,18,18,.92);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:14px;
+      box-shadow: var(--shadow);
+      display:none;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      z-index:100;
+    }
+    .cookie p{margin:0; color:var(--muted); max-width:78ch; font-weight:850}
+    .cookie-actions{display:flex; gap:10px; flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .topbar{grid-template-columns: 1fr; gap:10px}
+      .quick-actions{justify-content:flex-start}
+      .hero-grid{grid-template-columns: 1fr}
+      .dest{grid-column: span 6}
+      .card{grid-column: span 6}
+      .footer-grid{grid-template-columns: 1fr}
+      .foot-links{justify-content:flex-start}
+      .select{width: 150px}
+    }
+    @media (max-width: 680px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .dest{grid-column: span 12}
+      .card{grid-column: span 12}
+      .select{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <div class="container">
+      <div class="topbar" aria-label="Encabezado con búsqueda">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Rutas Colombia</strong>
+            <span>Blog informativo de destinos turísticos</span>
+          </div>
+        </a>
+
+        <div class="searchbar" aria-label="Búsqueda de destinos">
+          <select class="select" id="filterSelect" aria-label="Filtrar por tipo de destino">
+            <option value="todos">Todos</option>
+            <option value="ciudad">Ciudades</option>
+            <option value="naturaleza">Naturaleza</option>
+            <option value="costa">Costa</option>
+            <option value="cultura">Cultura</option>
+          </select>
+          <input class="input" id="searchInput" type="search" placeholder="Buscar: Cartagena, Medellín, Tayrona, Eje Cafetero" aria-label="Buscar destinos o temas" />
+          <button class="btn btn-primary" id="searchBtn" type="button">Buscar</button>
+          <button class="btn" id="clearBtn" type="button">Limpiar</button>
+        </div>
+
+        <div class="quick-actions" aria-label="Accesos rápidos">
+          <span class="pill"><span class="dot" aria-hidden="true"></span> Solo informativo</span>
+          <button class="btn btn-accent menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Secciones</button>
+        </div>
+      </div>
+
+      <div class="navrow">
+        <div class="navrow-inner">
+          <nav aria-label="Secciones">
+            <ul>
+              <li><a href="#destinos">Destinos</a></li>
+              <li><a href="#guias">Guías</a></li>
+              <li><a href="#itinerarios">Itinerarios</a></li>
+              <li><a href="#seguridad">Consejos</a></li>
+              <li><a href="#faq">Preguntas</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </nav>
+          <a class="btn" href="#destinos">Ver destacados</a>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu" aria-label="Menú móvil">
+          <a href="#destinos">Destinos</a>
+          <a href="#guias">Guías</a>
+          <a href="#itinerarios">Itinerarios</a>
+          <a href="#seguridad">Consejos</a>
+          <a href="#faq">Preguntas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="panel">
+            <p class="kicker">Planifica con información clara y práctica</p>
+            <h1>Destinos turísticos famosos de Colombia: qué ver, cuándo ir y cómo moverte</h1>
+            <p class="lead">
+              Rutas Colombia es un blog informativo pensado para lectores que quieren conocer los lugares más visitados del país
+              y entender lo esencial antes de viajar: temporadas, clima general, experiencias típicas, movilidad, cultura y
+              recomendaciones de seguridad básicas. No vendemos paquetes ni gestionamos reservas.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#destinos">Explorar destinos</a>
+              <a class="btn" href="#guias">Leer guías</a>
+              <a class="btn btn-accent" href="#itinerarios">Ver itinerarios</a>
+            </div>
+
+            <div class="badges" aria-label="Características del contenido">
+              <span class="badge"><i aria-hidden="true"></i> Enfoque educativo</span>
+              <span class="badge"><i aria-hidden="true" style="background:var(--red); box-shadow:0 0 0 4px rgba(214,40,40,.12)"></i> Consejos prácticos</span>
+              <span class="badge"><i aria-hidden="true" style="background:var(--warn); box-shadow:0 0 0 4px rgba(255,209,102,.12)"></i> Lectura sencilla</span>
+            </div>
+          </div>
+
+          <aside class="aside" aria-label="Panel informativo">
+            <div class="mini">
+              <strong>Cómo usar esta guía</strong>
+              <span>Busca un destino, filtra por tipo y revisa el apartado de temporadas y movilidad.</span>
+            </div>
+            <div class="mini">
+              <strong>Transparencia</strong>
+              <span>Contenido editorial e informativo. Si integras anuncios o afiliados, indícalo de forma visible.</span>
+            </div>
+            <div class="mini">
+              <strong>Recomendación general</strong>
+              <span>Verifica requisitos locales y horarios en fuentes oficiales antes de viajar.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinos">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Destinos destacados</h2>
+            <p>Selección informativa de lugares populares. Usa la búsqueda para filtrar por nombre o tema.</p>
+          </div>
+        </div>
+
+        <div class="grid" id="destGrid" aria-label="Tarjetas de destinos">
+          <article class="dest" data-type="costa" data-tags="cartagena murallas playa historia gastronomia">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Cartagena</h3>
+              <p>
+                Ciudad histórica con murallas, barrios tradicionales y acceso a playas e islas cercanas.
+                Ideal para combinar cultura, gastronomía y paseos a pie.
+              </p>
+              <div class="meta">
+                <span class="chip">Costa</span>
+                <span class="chip">Historia</span>
+                <span class="chip">Paseos</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="ciudad" data-tags="medellin ciudad innovacion metrocable cultura miradores">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Medellín</h3>
+              <p>
+                Clima agradable, transporte integrado y una oferta cultural amplia. Recomendable para miradores,
+                museos y recorridos urbanos bien planificados.
+              </p>
+              <div class="meta">
+                <span class="chip">Ciudad</span>
+                <span class="chip">Cultura</span>
+                <span class="chip">Movilidad</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="naturaleza" data-tags="parque tayrona naturaleza playas senderismo santa marta">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Parque Tayrona</h3>
+              <p>
+                Senderos y playas en un entorno natural. Conviene planear horarios, hidratación y entradas.
+                Revisa cierres temporales y recomendaciones del parque.
+              </p>
+              <div class="meta">
+                <span class="chip">Naturaleza</span>
+                <span class="chip">Senderismo</span>
+                <span class="chip">Costa</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="cultura" data-tags="eje cafetero salento valle cocora cafe pueblos">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Eje Cafetero (Salento y alrededores)</h3>
+              <p>
+                Pueblos con arquitectura tradicional, fincas cafeteras y paisajes como el Valle de Cocora.
+                Bueno para rutas cortas, fotografía y gastronomía local.
+              </p>
+              <div class="meta">
+                <span class="chip">Cultura</span>
+                <span class="chip">Naturaleza</span>
+                <span class="chip">Café</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="ciudad" data-tags="bogota museo monserrate gastronomia barrios">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Bogotá</h3>
+              <p>
+                Capital con museos, barrios históricos y miradores. Planea por zonas y considera el clima:
+                capas de ropa y tiempos de traslado.
+              </p>
+              <div class="meta">
+                <span class="chip">Ciudad</span>
+                <span class="chip">Museos</span>
+                <span class="chip">Miradores</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="naturaleza" data-tags="guatape piedra del penol lago paseo dia">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Guatapé y la Piedra del Peñol</h3>
+              <p>
+                Excursión popular desde Medellín, con vista panorámica del embalse y un pueblo colorido.
+                Ideal para un viaje de un día con salida temprana.
+              </p>
+              <div class="meta">
+                <span class="chip">Naturaleza</span>
+                <span class="chip">Día</span>
+                <span class="chip">Mirador</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="costa" data-tags="san andres providencia mar siete colores snorkel">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>San Andrés y Providencia</h3>
+              <p>
+                Islas con actividades acuáticas y paisajes marinos. Considera temporada de lluvias, vientos y
+                condiciones de mar para excursiones.
+              </p>
+              <div class="meta">
+                <span class="chip">Costa</span>
+                <span class="chip">Mar</span>
+                <span class="chip">Snorkel</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-type="cultura" data-tags="villa de leyva colonial historia plazas">
+            <div class="thumb" aria-hidden="true"></div>
+            <div class="dest-body">
+              <h3>Villa de Leyva</h3>
+              <p>
+                Arquitectura colonial, plazas amplias y rutas cercanas. Es buena opción para viajes tranquilos,
+                fotografía y planes culturales.
+              </p>
+              <div class="meta">
+                <span class="chip">Cultura</span>
+                <span class="chip">Historia</span>
+                <span class="chip">Pueblos</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p id="noResults" style="display:none; margin:14px 0 0; color:var(--muted); font-weight:950;">
+          No se encontraron resultados. Prueba con “Cartagena”, “Tayrona”, “Eje Cafetero”, “Bogotá” o cambia el filtro.
+        </p>
+      </div>
+    </section>
+
+    <section id="guias">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Guías para viajeros</h2>
+            <p>Consejos informativos para preparar tu viaje: temporadas, transporte, presupuesto y cultura.</p>
+          </div>
+        </div>
+
+        <div class="grid" role="list">
+          <article class="card" role="listitem">
+            <h3>Temporadas y clima: cómo decidir cuándo ir</h3>
+            <p>
+              Colombia tiene climas diversos por región y altura. Revisa el clima típico del destino y define tu prioridad:
+              playas con mar tranquilo, senderismo con menos lluvia o planes urbanos con movilidad más simple.
+            </p>
+            <span class="tag">Planificación</span>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Movilidad: traslados realistas</h3>
+            <p>
+              En ciudades, planifica por zonas. En destinos naturales, considera tiempos de acceso, horarios de entrada,
+              caminos y opciones de transporte. Siempre confirma rutas y tarifas con fuentes oficiales o locales confiables.
+            </p>
+            <span class="tag">Transporte</span>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Cultura y convivencia</h3>
+            <p>
+              Respeta normas locales, comunidades y espacios naturales. En parques y islas, prioriza prácticas responsables:
+              basura cero, senderos señalizados y cuidado de fauna.
+            </p>
+            <span class="tag">Cultura</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="itinerarios">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Itinerarios sugeridos (orientativos)</h2>
+            <p>Ideas de ruta para 3, 5 y 7 días. Ajusta según tu ritmo, clima y transporte disponible.</p>
+          </div>
+        </div>
+
+        <div class="itinerary" aria-label="Tabla de itinerarios">
+          <table class="table" role="table" aria-label="Itinerarios sugeridos">
+            <thead>
+              <tr>
+                <th>Duración</th>
+                <th>Ruta ejemplo</th>
+                <th>Enfoque</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3 días</td>
+                <td>Cartagena (centro histórico + islas cercanas)</td>
+                <td>Cultura, caminatas, gastronomía, playa corta</td>
+              </tr>
+              <tr>
+                <td>5 días</td>
+                <td>Medellín + Guatapé</td>
+                <td>Ciudad, miradores, excursión de un día</td>
+              </tr>
+              <tr>
+                <td>7 días</td>
+                <td>Bogotá + Villa de Leyva o Eje Cafetero</td>
+                <td>Museos, historia, pueblos, naturaleza moderada</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note">
+          Nota: estos itinerarios son informativos. Para horarios, entradas y restricciones, consulta fuentes oficiales
+          (parques, alcaldías, aerolíneas y terminales) antes de viajar.
+        </p>
+      </div>
+    </section>
+
+    <section id="seguridad">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Consejos generales de seguridad y organización</h2>
+            <p>Recomendaciones prudentes y prácticas para una experiencia más tranquila.</p>
+          </div>
+        </div>
+
+        <div class="grid" role="list">
+          <article class="card" role="listitem">
+            <h3>Documentos, copias y comunicación</h3>
+            <p>
+              Lleva copia digital segura de documentos, comparte tu itinerario con alguien de confianza y guarda contactos
+              de emergencia. Evita exponer información personal en lugares públicos.
+            </p>
+            <span class="tag">Organización</span>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Movilidad nocturna y zonas</h3>
+            <p>
+              Prefiere rutas conocidas, transporte formal y recomendaciones locales. En ciudades grandes, planifica por zonas
+              para reducir traslados largos en horarios poco convenientes.
+            </p>
+            <span class="tag">Prudencia</span>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3>Naturaleza: hidratación y normas</h3>
+            <p>
+              En senderos y parques, revisa clima, lleva agua, protector solar y calzado adecuado. Respeta cierres temporales
+              y recomendaciones oficiales.
+            </p>
+            <span class="tag">Parques</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Preguntas frecuentes</h2>
+            <p>Transparencia editorial y de datos: experiencia clara y compatible con anuncios.</p>
+          </div>
+        </div>
+
+        <div class="faq" aria-label="Preguntas frecuentes">
+          <details>
+            <summary>¿Este sitio vende tours o hace reservas?</summary>
+            <p>
+              No. Esta landing es informativa. No gestionamos pagos ni reservas. Si integras enlaces externos en el futuro,
+              indícalo de forma visible y explica su finalidad.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿La información es una garantía de disponibilidad o precios?</summary>
+            <p>
+              No. Horarios, entradas, temporadas y costos pueden cambiar. Recomendamos confirmar con fuentes oficiales o
+              proveedores autorizados antes de tomar decisiones.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Qué datos se recopilan?</summary>
+            <p>
+              En esta demo solo se guarda tu elección del aviso de cookies en el almacenamiento local del navegador.
+              Si integras analítica, formularios reales o remarketing, incluye una política de privacidad completa.
+            </p>
+          </details>
+
+          <details>
+            <summary>¿Cómo sugiero un destino o corrección?</summary>
+            <p>
+              Usa el formulario de contacto (demostración). En producción, define claramente cómo se usan los datos del correo
+              y el tiempo de conservación.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Contacto</h2>
+            <p>Formulario demostrativo (no envía datos). Útil para una landing informativa con buena experiencia de usuario.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" style="grid-column: span 7; min-height:auto;">
+            <h3 style="margin:0 0 10px;">Sugerir un tema</h3>
+            <form id="contactForm" novalidate>
+              <label style="display:block; margin-bottom:6px; font-weight:950;">Nombre</label>
+              <input class="input" name="name" autocomplete="name" placeholder="Tu nombre" required />
+
+              <div style="height:10px"></div>
+
+              <label style="display:block; margin-bottom:6px; font-weight:950;">Correo</label>
+              <input class="input" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required />
+
+              <div style="height:10px"></div>
+
+              <label style="display:block; margin-bottom:6px; font-weight:950;">Mensaje</label>
+              <textarea class="input" name="message" rows="4" placeholder="Destino o tema (ej: Cartagena, Tayrona, Eje Cafetero)" required style="resize:vertical;"></textarea>
+
+              <div style="height:12px"></div>
+
+              <button class="btn btn-primary" type="submit">Enviar (demo)</button>
+              <p id="formMsg" style="margin:10px 0 0; color:var(--muted); font-weight:950;"></p>
+
+              <p class="legal">
+                Aviso: este formulario es de demostración y no envía información. En un sitio real, explica el uso del correo,
+                finalidad del contacto y derechos de privacidad.
+              </p>
+            </form>
+          </div>
+
+          <div class="card" style="grid-column: span 5; min-height:auto;">
+            <h3 style="margin:0 0 8px;">Notas editoriales</h3>
+            <p style="color:var(--muted); margin:0 0 10px; font-weight:850;">
+              Este sitio busca informar. Evitamos afirmaciones engañosas o promesas. Para decisiones importantes, consulta
+              siempre fuentes oficiales (parques, aerolíneas, terminales, alcaldías).
+            </p>
+            <ul style="margin:0; padding-left:18px; color:var(--muted); font-weight:900;">
+              <li>Propósito: educación e información.</li>
+              <li>Contenido: destinos, guías e itinerarios orientativos.</li>
+              <li>Transparencia: secciones legales visibles.</li>
+              <li>Accesibilidad: foco visible y estructura semántica.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer aria-label="Pie de página">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:var(--text); font-weight:950;">Rutas Colombia</strong>
+          <div class="legal">
+            Blog informativo de turismo. Contenido educativo general. Última actualización: <span id="lastUpdated"></span>.
+          </div>
+          <div class="legal">
+            Avisos: <a href="#faq" style="font-weight:950;">Privacidad</a> · <a href="#faq" style="font-weight:950;">Términos</a> · <a href="#faq" style="font-weight:950;">Cookies</a>
+          </div>
+        </div>
+
+        <div class="foot-links" aria-label="Enlaces legales">
+          <a href="#faq">Política de privacidad</a>
+          <a href="#faq">Términos de uso</a>
+          <a href="#faq">Política de cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+    <p>
+      Este sitio puede usar cookies o almacenamiento local para mejorar la experiencia (por ejemplo, recordar preferencias).
+      Puedes aceptar o rechazar. En esta demo solo se guarda tu elección en el navegador.
+    </p>
+    <div class="cookie-actions">
+      <button class="btn" id="cookieReject" type="button">Rechazar</button>
+      <button class="btn btn-primary" id="cookieAccept" type="button">Aceptar</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      // Menú móvil
+      const menuBtn = $("#menuBtn");
+      const mobileMenu = $("#mobileMenu");
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", () => {
+          const isOpen = mobileMenu.classList.toggle("show");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        $$("#mobileMenu a").forEach(a => a.addEventListener("click", () => {
+          mobileMenu.classList.remove("show");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }));
+      }
+
+      // Filtrado de destinos (demo)
+      const searchInput = $("#searchInput");
+      const filterSelect = $("#filterSelect");
+      const searchBtn = $("#searchBtn");
+      const clearBtn = $("#clearBtn");
+      const noResults = $("#noResults");
+
+      function normalize(s) {
+        return (s || "")
+          .toString()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function applyFilters() {
+        const q = normalize(searchInput ? searchInput.value : "");
+        const type = (filterSelect && filterSelect.value) ? filterSelect.value : "todos";
+
+        const cards = $$("#destGrid .dest");
+        let visible = 0;
+
+        cards.forEach(card => {
+          const cardType = card.getAttribute("data-type") || "";
+          const tags = normalize(card.getAttribute("data-tags") || "");
+          const text = normalize(card.innerText || "");
+
+          const matchQuery = !q || tags.includes(q) || text.includes(q);
+          const matchType = (type === "todos") || (cardType === type);
+
+          const show = matchQuery && matchType;
+          card.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+
+        if (noResults) noResults.style.display = visible ? "none" : "block";
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applyFilters);
+      if (filterSelect) filterSelect.addEventListener("change", applyFilters);
+      if (searchBtn) searchBtn.addEventListener("click", applyFilters);
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          if (filterSelect) filterSelect.value = "todos";
+          applyFilters();
+          searchInput && searchInput.focus();
+        });
+      }
+
+      // Formulario (demo)
+      const form = $("#contactForm");
+      const formMsg = $("#formMsg");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = (data.get("name") || "").toString().trim();
+          const email = (data.get("email") || "").toString().trim();
+          const message = (data.get("message") || "").toString().trim();
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+          if (!name || !email || !message) {
+            if (formMsg) formMsg.textContent = "Por favor completa todos los campos.";
+            return;
+          }
+          if (!emailOk) {
+            if (formMsg) formMsg.textContent = "Escribe un correo válido (ej: nombre@dominio.com).";
+            return;
+          }
+
+          if (formMsg) formMsg.textContent = "Mensaje listo para enviar (demo). En producción, conecta este formulario a un servicio o servidor.";
+          form.reset();
+        });
+      }
+
+      // Banner de cookies (demo)
+      const banner = $("#cookieBanner");
+      const accept = $("#cookieAccept");
+      const reject = $("#cookieReject");
+      const KEY = "rc_cookie_choice_v1";
+
+      function setChoice(val){
+        try { localStorage.setItem(KEY, val); } catch (_) {}
+        if (banner) banner.style.display = "none";
+      }
+      function getChoice(){
+        try { return localStorage.getItem(KEY); } catch (_) { return null; }
+      }
+
+      const choice = getChoice();
+      if (!choice && banner) banner.style.display = "flex";
+      accept && accept.addEventListener("click", () => setChoice("accepted"));
+      reject && reject.addEventListener("click", () => setChoice("rejected"));
+
+      // Fecha en footer
+      const last = $("#lastUpdated");
+      if (last) {
+        const d = new Date();
+        const opts = { year:"numeric", month:"long", day:"numeric" };
+        last.textContent = d.toLocaleDateString("es-ES", opts);
+      }
+
+      // Inicializa filtros
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
